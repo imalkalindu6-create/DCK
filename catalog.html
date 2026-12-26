@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoe Models — SoleCraft Mfg.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="catalog">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="index.html">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="32" cy="52" rx="24" ry="2.2" fill="currentColor" stroke="none"/>
+              <path d="M13 48h34c3.5 0 6-1.6 6-4.5 0-2.1-1.5-3.6-4.2-4.4l-9.8-2.6-9.5-15.5c-1-1.5-2.3-2-3.8-1.4l-8.2 3.2c-1.4.6-2.2 1.8-2.5 3.4L13 42.5V48z"/>
+              <path d="M13 43.5h39.5"/><path d="M16 33l9-3 6 9"/>
+              <path d="M29.5 23.5l3.5-1.5M32 27.5l3.5-1.5M34.5 31.5l3.5-1.5"/><path d="M40 38.5c2 2.5 5 4.5 9 5"/>
+            </svg>
+          </div>
+          <div><div class="brand-name">SoleCraft</div><div class="brand-sub">Footwear Mfg.</div></div>
+        </a>
+        <nav class="top-nav-pills" aria-label="Top Navigation">
+          <a class="top-pill" href="index.html">Dashboard</a>
+          <a class="top-pill" href="production.html">Production</a>
+          <a class="top-pill active" href="catalog.html">Models</a>
+          <a class="top-pill" href="inventory.html">Materials</a>
+          <a class="top-pill" href="qc.html">Quality</a>
+          <a class="top-pill" href="delivery.html">Delivery</a>
+          <a class="top-pill" href="shifts.html">Shifts</a>
+        </nav>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="Search SKU or model..." />
+        </div>
+        <div id="userStatusSlot"></div>
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle Dark Mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="btn-primary" id="openNewBatchBtn">+ New Batch</button>
+      </div>
+    </header>
+
+    <div class="workspace-row">
+      <aside class="icon-rail" aria-label="Quick Rail">
+        <a class="rail-link" href="index.html" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></a>
+        <a class="rail-link" href="production.html" title="Production Lines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20"/><path d="M5 20V8l5 4V8l5 4V4l4 2v14"/></svg><span class="rail-badge" id="activeBatchesBadge">0</span></a>
+        <a class="rail-link active" href="catalog.html" title="Shoe Models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></a>
+        <a class="rail-link" href="inventory.html" title="Raw Materials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="rail-badge" id="lowStockBadge">0</span></a>
+        <a class="rail-link" href="qc.html" title="Quality Control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></a>
+        <a class="rail-link" href="delivery.html" title="Delivery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></a>
+        <a class="rail-link" href="shifts.html" title="Shifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></a>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" id="resetDemoBtn" title="Reset Demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+      </aside>
+
+      <main class="main-wrap">
+        <div class="hero-row">
+          <div>
+            <h1 class="hero-greeting">Shoe <span>Models</span></h1>
+            <p class="hero-sub">Studio footwear SKUs, unit costs &amp; production cycle times</p>
+          </div>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="batchModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-header"><h2 id="modalTitle">Create Production Batch</h2><button class="icon-btn" id="closeModalBtn">✕</button></div>
+      <form id="newBatchForm" class="modal-form">
+        <label><span>Shoe Model</span><select id="batchModelSelect" required></select></label>
+        <div class="form-row-2">
+          <label><span>Quantity (Pairs)</span><input type="number" id="batchQty" min="50" max="5000" step="10" value="300" required /></label>
+          <label><span>Assigned Line</span><select id="batchLine" required><option value="Line 1 (Cutting/Upper)">Line 1 (Cutting/Upper)</option><option value="Line 2 (Stitching)">Line 2 (Stitching)</option><option value="Line 3 (Lasting/Sole)">Line 3 (Lasting/Sole)</option><option value="Line 4 (Express)">Line 4 (Express)</option></select></label>
+        </div>
+        <div class="form-row-2">
+          <label><span>Size Run</span><select id="batchSizes"><option value="EU 36–41 (Women)">EU 36–41 (Women)</option><option value="EU 39–44 (Standard)">EU 39–44 (Standard)</option></select></label>
+          <label><span>Priority</span><select id="batchPriority"><option value="Normal">Normal</option><option value="High">High</option><option value="Urgent">Urgent</option></select></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn-secondary" id="cancelModalBtn">Cancel</button><button type="submit" class="btn-primary">Launch Batch</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>
